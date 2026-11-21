@@ -367,8 +367,16 @@
             <a class="video__play" href="https://www.youtube.com/watch?v=eNpXxrxnP3s"
                target="_blank" rel="noopener"
                aria-label="Play the event recap video on YouTube">
-              <img src="https://i.ytimg.com/vi/eNpXxrxnP3s/maxresdefault.jpg"
-                   alt="" width="1280" height="720" loading="lazy" decoding="async">
+              <picture>
+                <source type="image/webp"
+                        srcset="assets/img/breakfast-760.webp 760w, assets/img/breakfast-1280.webp 1280w"
+                        sizes="(min-width: 72rem) 620px, (min-width: 56rem) 48vw, 100vw">
+                <img src="assets/img/breakfast-1280.jpg"
+                     srcset="assets/img/breakfast-760.jpg 760w, assets/img/breakfast-1280.jpg 1280w"
+                     sizes="(min-width: 72rem) 620px, (min-width: 56rem) 48vw, 100vw"
+                     width="1280" height="720"
+                     alt="" loading="lazy" decoding="async">
+              </picture>
               <span class="video__icon" aria-hidden="true">
                 <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
                   <circle cx="32" cy="32" r="31" fill="rgba(248,247,243,0.94)"/>
@@ -378,8 +386,8 @@
             </a>
           </div>
           <figcaption class="events__caption">
-            Our founder Ryan James recapping the first event of 2026. I built and run the
-            programme; the strategy team present on the day.
+            Our founder Ryan James recaps the first event of 2026. I built and run the
+            programme, which the strategy team present on the day.
           </figcaption>
         </figure>
       </div>
@@ -633,20 +641,6 @@
     var link = holder && holder.querySelector('.video__play');
     if (!link) return;
     var id = holder.getAttribute('data-video');
-
-    // maxresdefault doesn't exist for every video, so fall back once to the
-    // size that always does. If that fails too the poster is hidden rather
-    // than left as a broken-image icon: the dark panel and the play button
-    // still read as a video.
-    var poster = link.querySelector('img');
-    if (poster) {
-      var tried = false;
-      poster.addEventListener('error', function () {
-        if (tried) { poster.style.display = 'none'; return; }
-        tried = true;
-        poster.src = 'https://i.ytimg.com/vi/' + id + '/hqdefault.jpg';
-      });
-    }
 
     var frame = null;
     var watcher = null;

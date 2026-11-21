@@ -261,16 +261,23 @@ all until then. The iframe points at `youtube-nocookie.com`. Modified clicks
 (cmd, ctrl, shift, middle button) are let through, so open-in-new-tab still
 works, and without JavaScript the poster is simply a link to the video.
 
-The poster is currently YouTube's own thumbnail from `i.ytimg.com`, which is
-the single third-party request the site makes on load. Everything else,
-including the fonts, is self-hosted. **Replacing it with a photo of an actual
-event, saved into `assets/img/`, would remove that request and show the room
-rather than a video still.** That's the better image anyway: a full room is the
-proof the figures can't carry.
+The poster is a photograph of a real breakfast rather than YouTube's auto
+thumbnail. That means **the site now makes no third-party requests at all on
+load**: fonts, images and everything else are served from the same origin. It's
+also the better image, because a full room is the proof the figures can't
+carry.
 
-`maxresdefault.jpg` doesn't exist for every video, so the script falls back once
-to `hqdefault.jpg`, and hides the image entirely if that fails too. The dark
-panel and the play button still read as a video with no poster at all.
+`scripts/event-photo.py` builds it from `originals/breakfast-room.jpg`. The
+video sits in a 16:9 box and the photograph is 4:3, so a quarter of its height
+has to go; cropping it in the script rather than leaving it to `object-fit`
+makes that choice deliberate and avoids shipping pixels only to hide them.
+`CROP_Y` sets where the kept strip sits: at 0.46 it keeps the screen at the
+back and the faces on the far tables, losing empty ceiling and foreground
+chairs.
+
+`picture` is `display: inline` by default, so it needs `display: block` and a
+size, or the image's `height: 100%` has no sized parent to resolve against and
+the poster collapses.
 
 The player is torn out again and the poster restored when you click anywhere
 else on the page, press Escape, or scroll it out of view. Removing the iframe

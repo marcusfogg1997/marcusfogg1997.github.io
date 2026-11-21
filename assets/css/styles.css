@@ -660,6 +660,13 @@ section[id] { scroll-margin-top: calc(var(--header-clear) + 1rem); }
   display: block;
   cursor: pointer;
 }
+/* picture is inline by default, so without this the image's height: 100% has
+   no sized parent to resolve against and the poster collapses. */
+.video__play picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .video__play img {
   width: 100%;
   height: 100%;
