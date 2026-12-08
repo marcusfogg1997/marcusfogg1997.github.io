@@ -42,10 +42,21 @@
 .cv__contact {
   display: flex;
   flex-direction: column;
-  gap: 0.125rem;
+  align-items: flex-end;
+  gap: 0.1875rem;
   font-size: 0.8125rem;
   color: var(--muted);
-  text-align: right;
+}
+.cv__contact li {
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+}
+.cv__contact svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+  color: var(--green);
 }
 .cv__contact a {
   text-decoration: none;
@@ -59,6 +70,35 @@
   line-height: 1.6;
   font-family: var(--display);
   max-width: 38em;
+}
+
+/* --------------------------------------------------------------- Figures -- */
+
+/* The four numbers a recruiter leaves with if they read nothing else, so they
+   sit above the first role rather than inside it. */
+.cv__figures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 38rem) {
+  .cv__figures { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.cv__figure {
+  display: block;
+  font-family: var(--display);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--green);
+}
+.cv__figure-label {
+  display: block;
+  margin-top: 0.1875rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--muted);
 }
 
 /* --------------------------------------------------------------- Sections -- */
@@ -116,6 +156,15 @@
   font-weight: 400;
   color: var(--muted);
 }
+
+/* Themes within a long role, so it reads as four short lists with their own
+   way in rather than one list of fourteen bullets. */
+.job__group {
+  margin-top: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--green);
+}
+.job__title + .job__group { margin-top: 0.625rem; }
 
 .job__points {
   margin-top: 0.4375rem;
@@ -177,29 +226,46 @@
 }
 
 @media print {
+  /* THE WHOLE CV SCALES FROM THIS ONE NUMBER. Every size in this stylesheet is
+     in rem, and rem resolves against the root element, not against .cv-page.
+     So setting a font-size on .cv-page shrinks only the handful of things that
+     have no size of their own, and leaves every bullet, blurb and label at its
+     screen size. That is what ran this to three pages. Raise it to loosen the
+     CV, lower it to tighten, and check the page count afterwards. */
+  html { font-size: 14.2px; }
+
   .cv-page {
-    font-size: 9pt;
-    line-height: 1.42;
+    line-height: 1.30;
     /* keep the cream and the green rules in the PDF */
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
   }
   .cv {
     max-width: none;
-    padding: 11mm 14mm;
+    padding: 10mm 13mm;
     background: var(--cream);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
-  .cv__name { font-size: 27pt; }
-  .cv__intro { font-size: 10pt; margin-top: 0.85rem; }
-  .cv__section { margin-top: 0.8rem; }
-  .cv__section .eyebrow { margin-bottom: 0.65rem; }
-  .job { padding-top: 0.6rem; }
-  .job + .job { margin-top: 0.7rem; }
+  .cv__name { font-size: 2.35rem; }
+  .cv__role { margin-top: 0.3rem; }
+  .cv__intro { font-size: 1rem; margin-top: 0.8rem; }
+
+  .cv__figures { margin-top: 0.85rem; gap: 0.6rem 1.2rem; }
+  .cv__figure { font-size: 1.5rem; }
+
+  .cv__section { margin-top: 0.9rem; }
+  .cv__section .eyebrow { margin-bottom: 0.6rem; }
+  .job { padding-top: 0.55rem; }
+  .job + .job { margin-top: 0.65rem; }
   .job__org { font-size: 1.25rem; }
+  .job__blurb { margin-top: 0.25rem; }
+  .job__points { margin-top: 0.3rem; }
   .job__points li { margin-top: 0.2rem; }
-  .job__title { margin-top: 0.7rem; }
+  .job__title { margin-top: 0.65rem; }
+  .job__group { margin-top: 0.5rem; }
+  .job__title + .job__group { margin-top: 0.4rem; }
+  .kit { margin-top: 0; line-height: 1.6; }
 
   /* Let a long role flow across a break, but never strand a heading at the
      foot of a page away from the bullets it belongs to. */
@@ -208,7 +274,11 @@
      a page if that's where it falls. Binding the whole chain together was
      pushing entire jobs onto the next page and wasting the bottom of this one. */
   .job__head,
+  .job__blurb,
   .job__title { break-after: avoid; }
+  /* break-after alone only stops a break AFTER the blurb, so a two-line blurb
+     could still split mid-sentence across the page. */
+  .job__blurb { break-inside: avoid; }
   .job__points li { break-inside: avoid; }
   .cv__section .eyebrow { break-after: avoid; }
 
